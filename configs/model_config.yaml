@@ -1,0 +1,59 @@
+# KAVACH TFT Model Configuration
+# ================================
+
+model:
+  name: "KavachTFT"
+  type: "temporal_fusion_transformer"
+  
+  # Architecture
+  hidden_size: 64
+  attention_head_size: 4
+  dropout: 0.1
+  hidden_continuous_size: 32
+  
+  # Input/Output
+  max_encoder_length: 72       # Past 72 hours
+  max_prediction_length: 12    # Predict next 12 hours
+  quantiles: [0.1, 0.5, 0.9]  # 80% prediction interval
+
+training:
+  batch_size: 64
+  learning_rate: 0.001
+  max_epochs: 50
+  gradient_clip_val: 0.1
+  early_stopping_patience: 10
+  
+  # Extreme event weighting
+  storm_threshold_log10: 4.0   # log10(10000)
+  storm_weight: 5.0            # 5x weight for storm periods
+
+data:
+  resample_freq: "1h"
+  train_end: "2022-12-31"
+  val_end: "2023-12-31"
+  # Test: 2024+
+  
+  features:
+    target: "log_flux"
+    time_varying_known: ["hour_sin", "hour_cos", "doy_sin", "doy_cos"]
+    time_varying_unknown:
+      - "log_flux"
+      - "Vsw"
+      - "Np"
+      - "Pdyn"
+      - "Bz_GSM"
+      - "By_GSM"
+      - "B_magnitude"
+      - "Kp"
+      - "Dst"
+      - "AE"
+      - "Vsw_mean_6h"
+      - "Vsw_max_12h"
+      - "Bz_min_3h"
+      - "Pdyn_max_6h"
+      - "AE_max_3h"
+      - "Kp_sum_12h"
+      - "Vsw_delta_1h"
+      - "Dst_rate"
+      - "aspex_flux"           # Aditya-L1 (when available)
+      - "aspex_flux_trend"     # Aditya-L1 (when available)

@@ -1,0 +1,114 @@
+# KAVACH Fleet Configuration — ISRO GEO Satellites
+# ==================================================
+
+satellites:
+  - id: "GSAT-11"
+    name: "GSAT-11 (High Throughput Comm)"
+    longitude: 74.0
+    mission_priority: "HIGH"
+    battery_soc: 0.88
+    health_score: 0.92
+    shielding:
+      material: "aluminum"
+      thickness_mm: 2.5
+      transmission_2mev: 0.58
+    components:
+      - name: "Power Module"
+        criticality: "HIGH"
+        dielectric_material: "FR4"
+        thickness_mm: 0.8
+        breakdown_threshold: 2.0e7
+        conductivity: 1.0e-12
+        epsilon_r: 4.5
+      - name: "Ka-Band Transponder"
+        criticality: "HIGH"
+        dielectric_material: "teflon"
+        thickness_mm: 0.3
+        breakdown_threshold: 1.5e7
+        conductivity: 1.0e-16
+        epsilon_r: 2.1
+      - name: "Attitude Control Unit"
+        criticality: "MEDIUM"
+        dielectric_material: "polyimide"
+        thickness_mm: 0.5
+        breakdown_threshold: 2.2e7
+        conductivity: 1.0e-13
+        epsilon_r: 3.4
+
+  - id: "GSAT-30"
+    name: "GSAT-30 (C/Ku-Band Comm)"
+    longitude: 83.0
+    mission_priority: "HIGH"
+    battery_soc: 0.91
+    health_score: 0.96
+    shielding:
+      material: "aluminum"
+      thickness_mm: 3.0
+      transmission_2mev: 0.50
+    components:
+      - name: "Power Module"
+        criticality: "HIGH"
+        dielectric_material: "FR4"
+        thickness_mm: 0.8
+        breakdown_threshold: 2.0e7
+        conductivity: 1.0e-12
+        epsilon_r: 4.5
+      - name: "C-Band Transponder"
+        criticality: "HIGH"
+        dielectric_material: "kapton"
+        thickness_mm: 0.1
+        breakdown_threshold: 3.0e7
+        conductivity: 1.0e-14
+        epsilon_r: 3.5
+
+  - id: "INSAT-3DR"
+    name: "INSAT-3DR (Meteorological)"
+    longitude: 74.0
+    mission_priority: "CRITICAL"
+    battery_soc: 0.78
+    health_score: 0.85
+    shielding:
+      material: "aluminum"
+      thickness_mm: 2.0
+      transmission_2mev: 0.62
+    components:
+      - name: "Imager CCD"
+        criticality: "HIGH"
+        dielectric_material: "polyimide"
+        thickness_mm: 0.4
+        breakdown_threshold: 2.2e7
+        conductivity: 1.0e-13
+        epsilon_r: 3.4
+      - name: "Data Handling Unit"
+        criticality: "HIGH"
+        dielectric_material: "FR4"
+        thickness_mm: 1.0
+        breakdown_threshold: 2.0e7
+        conductivity: 1.0e-12
+        epsilon_r: 4.5
+
+  - id: "GSAT-15"
+    name: "GSAT-15 (NavIC/GAGAN)"
+    longitude: 93.5
+    mission_priority: "HIGH"
+    battery_soc: 0.82
+    health_score: 0.88
+    shielding:
+      material: "aluminum"
+      thickness_mm: 2.5
+      transmission_2mev: 0.58
+    components:
+      - name: "Navigation Payload"
+        criticality: "HIGH"
+        dielectric_material: "FR4"
+        thickness_mm: 0.6
+        breakdown_threshold: 2.0e7
+        conductivity: 1.0e-12
+        epsilon_r: 4.5
+      - name: "Power Conditioning"
+        criticality: "HIGH"
+        dielectric_material: "polyimide"
+        thickness_mm: 0.5
+        breakdown_threshold: 2.2e7
+        conductivity: 1.0e-13
+        epsilon_r: 3.4
